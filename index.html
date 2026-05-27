@@ -123,6 +123,12 @@
             opacity: 0.8;
         }
 
+        /* Prevent navigation buttons inside dialogs from inheriting the narrow grid icon width */
+        dialog .titlebar a button {
+            width: auto;
+            padding: 4px 12px;
+        }
+
         .app-grid {
             display: flex;
             flex-direction: row;
@@ -160,7 +166,6 @@
     <div class="center">
         <div class="content">
 
-            <!-- wallpaper -->
             <svg class="wallpaper" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"
                 preserveAspectRatio="xMidYMid slice">
                 <defs>
@@ -170,7 +175,6 @@
                 </defs>
                 <rect width="640" height="640" fill="#8B1111" />
                 <g clip-path="url(#wp-clip)">
-                    <!-- Single upside-down tilde: flat left, arc up to centre-left peak, arc down to centre-right trough, flat right -->
                     <path d="M0,300 C70,300 130,180 240,240 C350,300 390,420 500,360 C560,330 600,300 640,300
                            L640,360 C600,360 560,390 500,420 C390,480 350,360 240,300 C130,240 70,360 0,360 Z"
                         fill="#FFF8DC" opacity="0.42" />
@@ -189,7 +193,6 @@
 
                 <div class="app-grid">
 
-                <!------About app------>
                 <button commandfor="my-dialog" command="show-modal">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40">
                         <defs>
@@ -275,7 +278,6 @@
 
                 <br><br>
 
-                <!------Old site------>
                 <button commandfor="oldsite" command="show-modal">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40">
                         <defs>
@@ -320,7 +322,7 @@
                                     stroke-linecap="round" />
                             </svg>
                             <h3>Old homepage</h3>
-                            <button href="https://jropeways.github.io/indexold">Open and exit J OS</button>
+                            <a href="https://jropeways.github.io/indexold"><button>Open and exit J OS</button></a>
                         </div>
                         <div class="scrollable-body">
                             <iframe src="https://jropeways.github.io/indexold" frameborder="0"></iframe>
@@ -330,7 +332,6 @@
 
                 <br><br>
 
-                <!------TrainMugShots------>
                 <button commandfor="tms" command="show-modal">
                     <img src="https://jropeways.github.io/favicon-tms.png" style="width:40px;height:40px;">
                     <br><small><small><small>TrainMugShots</small></small></small>
@@ -349,7 +350,7 @@
                                 <line x1="21.5" y1="10.5" x2="10.5" y2="21.5" stroke="currentColor" stroke-width="3"
                                     stroke-linecap="round" />
                             </svg>
-                            <button href="https://jropeways.github.io/trainmugshots">Open and exit J OS</button>
+                            <a href="https://jropeways.github.io/trainmugshots"><button>Open and exit J OS</button></a>
                         </div>
                         <div class="scrollable-body">
                             <iframe src="https://jropeways.github.io/trainmugshots" frameborder="0"></iframe>
@@ -359,7 +360,6 @@
 
                 <br><br>
 
-                <!------Kindle clock------>
                 <button commandfor="clock" command="show-modal">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40">
                         <defs>
@@ -398,8 +398,7 @@
                                 <line x1="21.5" y1="10.5" x2="10.5" y2="21.5" stroke="currentColor" stroke-width="3"
                                     stroke-linecap="round" />
                             </svg>
-                            <button href="https://jropeways.github.io/Clock">Open and exit J OS (Recommended for
-                                Kindle)</button>
+                            <a href="https://jropeways.github.io/Clock"><button>Open and exit J OS (Recommended for Kindle)</button></a>
                         </div>
                         <div class="scrollable-body">
                             <iframe src="https://jropeways.github.io/Clock" frameborder="0"></iframe>
@@ -409,7 +408,6 @@
 
                 <br><br>
 
-                <!----- Claude Times------>
                 <button commandfor="claude" command="show-modal">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40">
                         <defs>
@@ -453,7 +451,7 @@
                                 <line x1="21.5" y1="10.5" x2="10.5" y2="21.5" stroke="currentColor" stroke-width="3"
                                     stroke-linecap="round" />
                             </svg>
-                            <button href="https://jropeways.github.io/ClaudeTimes">Open and exit J OS</button>
+                            <a href="https://jropeways.github.io/ClaudeTimes"><button>Open and exit J OS</button></a>
                         </div>
                         <div class="scrollable-body">
                             <iframe src="https://jropeways.github.io/ClaudeTimes" frameborder="0"></iframe>
@@ -463,7 +461,6 @@
 
                 <br><br>
 
-                <!-----Ski map maker------>
                 <button commandfor="ski" command="show-modal">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40">
                         <defs>
@@ -476,35 +473,25 @@
 
                         <g clip-path="url(#ski-clip)">
 
-                            <!-- Mountain silhouette -->
                             <polygon points="20,5 32,28 8,28" fill="#a8c5d8" opacity="0.6"/>
-                            <!-- Snow cap -->
                             <polygon points="20,5 24,14 16,14" fill="white" opacity="0.9"/>
 
-                            <!-- Blue piste run -->
                             <path d="M20,14 C22,17 21,20 23,23 C24,25 26,26 26,28"
                                   fill="none" stroke="#3a7fc1" stroke-width="1.8" stroke-linecap="round"/>
-                            <!-- Red piste run -->
                             <path d="M20,14 C18,18 17,21 15,24 C14,26 13,27 13,28"
                                   fill="none" stroke="#c0392b" stroke-width="1.8" stroke-linecap="round"/>
 
-                            <!-- Base line -->
                             <line x1="7" y1="28" x2="33" y2="28" stroke="#6a9ab0" stroke-width="1.2" stroke-linecap="round"/>
 
-                            <!-- Trees -->
                             <polygon points="9,28 11,22 13,28" fill="#4a7c59" opacity="0.7"/>
                             <polygon points="11.5,28 13,23.5 14.5,28" fill="#4a7c59" opacity="0.5"/>
 
-                            <!-- Pencil body -->
                             <rect x="26" y="22" width="4" height="11" rx="0.5"
                                   fill="#f5c200" transform="rotate(-40, 28, 27.5)"/>
-                            <!-- Eraser band -->
                             <rect x="26" y="22" width="4" height="2" rx="0.5"
                                   fill="#e08080" transform="rotate(-40, 28, 27.5)"/>
-                            <!-- Wood tip -->
                             <polygon points="26,33 30,33 28,36.5"
                                   fill="#d4956a" transform="rotate(-40, 28, 27.5)"/>
-                            <!-- Graphite tip -->
                             <polygon points="27,34.5 29,34.5 28,36.5"
                                   fill="#333" transform="rotate(-40, 28, 27.5)"/>
 
@@ -526,7 +513,7 @@
                                 <line x1="21.5" y1="10.5" x2="10.5" y2="21.5" stroke="currentColor" stroke-width="3"
                                     stroke-linecap="round" />
                             </svg>
-                            <button href="https://jropeways.github.io/skimapmaker">Open and exit J OS</button>
+                            <a href="https://jropeways.github.io/skimapmaker"><button>Open and exit J OS</button></a>
                         </div>
                         <div class="scrollable-body">
                             <iframe src="https://jropeways.github.io/skimapmaker" frameborder="0"></iframe>
@@ -534,9 +521,7 @@
                     </div>
                 </dialog>
 
-                </div><!-- end .app-grid -->
-
-            </div>
+                </div></div>
         </div>
     </div>
 </body>
