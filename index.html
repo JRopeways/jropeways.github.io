@@ -84,9 +84,34 @@
             z-index: 1000;
         }
 
+        /* Explicit hidden/open rules so dialogs behave correctly even in browsers
+           that don't fully implement the <dialog> element's built-in show/hide behavior. */
+        dialog:not([open]) {
+            display: none;
+        }
+
         dialog[open] {
             display: flex;
             flex-direction: column;
+        }
+
+        /* Fallback backdrop for browsers where showModal()/::backdrop aren't supported,
+           so the manually-opened dialog still reads clearly as a foreground window. */
+        dialog[open].no-native-dialog {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .dialog-backdrop-fallback {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
         }
 
         dialog .titlebar {
@@ -214,9 +239,7 @@
                         <div class="appcontent">
                             <div class="titlebar">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="16" height="16"
-                                    style="cursor:pointer;display:block" role="button" aria-label="Close" onclick="
-                                const dlg = this.closest('dialog') || this.closest('[role=dialog]');
-                                if (dlg) { typeof dlg.close === 'function' ? dlg.close() : dlg.remove(); }">
+                                    style="cursor:pointer;display:block" role="button" aria-label="Close" onclick="closeAppDialog(this)">
                                     <circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor"
                                         stroke-width="3" />
                                     <line x1="10.5" y1="10.5" x2="21.5" y2="21.5" stroke="currentColor" stroke-width="3"
@@ -244,6 +267,9 @@
                                 <p>J OS 1.6</p>
                                 <p><small>J OS 1.0 was created 20/2/2026</small></p>
                                 <h5>Made by JRopeways</h5>
+                                <h3>Changelog: 1.7</h3>
+                                <p>Major under the hood improvements</p>
+                                <p>Fixed the issue where on some browsers the apps would not open and the buttons were rendered useless</p>
                                 <h3>Changelog: 1.6</h3>
                                 <p>Added the About me app<br>
                                 <h3>Changelog: 1.5</h3>
@@ -317,9 +343,7 @@
                         <div class="appcontent">
                             <div class="titlebar">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="16" height="16"
-                                    style="cursor:pointer;display:block" role="button" aria-label="Close" onclick="
-                                const dlg = this.closest('dialog') || this.closest('[role=dialog]');
-                                if (dlg) { typeof dlg.close === 'function' ? dlg.close() : dlg.remove(); }">
+                                    style="cursor:pointer;display:block" role="button" aria-label="Close" onclick="closeAppDialog(this)">
                                     <circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor"
                                         stroke-width="3" />
                                     <line x1="10.5" y1="10.5" x2="21.5" y2="21.5" stroke="currentColor" stroke-width="3"
@@ -347,9 +371,7 @@
                         <div class="appcontent">
                             <div class="titlebar">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="16" height="16"
-                                    style="cursor:pointer;display:block" role="button" aria-label="Close" onclick="
-                                const dlg = this.closest('dialog') || this.closest('[role=dialog]');
-                                if (dlg) { typeof dlg.close === 'function' ? dlg.close() : dlg.remove(); }">
+                                    style="cursor:pointer;display:block" role="button" aria-label="Close" onclick="closeAppDialog(this)">
                                     <circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor"
                                         stroke-width="3" />
                                     <line x1="10.5" y1="10.5" x2="21.5" y2="21.5" stroke="currentColor" stroke-width="3"
@@ -397,9 +419,7 @@
                         <div class="appcontent">
                             <div class="titlebar">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="16" height="16"
-                                    style="cursor:pointer;display:block" role="button" aria-label="Close" onclick="
-                                const dlg = this.closest('dialog') || this.closest('[role=dialog]');
-                                if (dlg) { typeof dlg.close === 'function' ? dlg.close() : dlg.remove(); }">
+                                    style="cursor:pointer;display:block" role="button" aria-label="Close" onclick="closeAppDialog(this)">
                                     <circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor"
                                         stroke-width="3" />
                                     <line x1="10.5" y1="10.5" x2="21.5" y2="21.5" stroke="currentColor" stroke-width="3"
@@ -452,9 +472,7 @@
                         <div class="appcontent">
                             <div class="titlebar">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="16" height="16"
-                                    style="cursor:pointer;display:block" role="button" aria-label="Close" onclick="
-                                const dlg = this.closest('dialog') || this.closest('[role=dialog]');
-                                if (dlg) { typeof dlg.close === 'function' ? dlg.close() : dlg.remove(); }">
+                                    style="cursor:pointer;display:block" role="button" aria-label="Close" onclick="closeAppDialog(this)">
                                     <circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor"
                                         stroke-width="3" />
                                     <line x1="10.5" y1="10.5" x2="21.5" y2="21.5" stroke="currentColor" stroke-width="3"
@@ -517,9 +535,7 @@
                         <div class="appcontent">
                             <div class="titlebar">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="16" height="16"
-                                    style="cursor:pointer;display:block" role="button" aria-label="Close" onclick="
-                                const dlg = this.closest('dialog') || this.closest('[role=dialog]');
-                                if (dlg) { typeof dlg.close === 'function' ? dlg.close() : dlg.remove(); }">
+                                    style="cursor:pointer;display:block" role="button" aria-label="Close" onclick="closeAppDialog(this)">
                                     <circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor"
                                         stroke-width="3" />
                                     <line x1="10.5" y1="10.5" x2="21.5" y2="21.5" stroke="currentColor" stroke-width="3"
@@ -562,9 +578,7 @@
                         <div class="appcontent">
                             <div class="titlebar">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="16" height="16"
-                                    style="cursor:pointer;display:block" role="button" aria-label="Close" onclick="
-                                const dlg = this.closest('dialog') || this.closest('[role=dialog]');
-                                if (dlg) { typeof dlg.close === 'function' ? dlg.close() : dlg.remove(); }">
+                                    style="cursor:pointer;display:block" role="button" aria-label="Close" onclick="closeAppDialog(this)">
                                     <circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor"
                                         stroke-width="3" />
                                     <line x1="10.5" y1="10.5" x2="21.5" y2="21.5" stroke="currentColor" stroke-width="3"
@@ -608,6 +622,90 @@
             </div>
         </div>
     </div>
+
+    <script>
+        (function () {
+            // The commandfor/command attributes on the app buttons use the newer
+            // "Invoker Commands" API, which older Safari and other older/less-common
+            // browsers don't understand yet — the buttons just do nothing there.
+            // This script detects that case and wires up the same open/close
+            // behaviour manually, so every browser works the same way.
+
+            var nativeInvokerSupport =
+                'command' in HTMLButtonElement.prototype &&
+                'commandForElement' in HTMLButtonElement.prototype;
+
+            // Does this browser support <dialog> at all (showModal/close)?
+            var nativeDialogSupport =
+                typeof HTMLDialogElement === 'function' &&
+                typeof HTMLDialogElement.prototype.showModal === 'function';
+
+            function openAppDialog(dialog) {
+                if (!dialog) return;
+                if (nativeDialogSupport) {
+                    try {
+                        dialog.showModal();
+                        return;
+                    } catch (e) {
+                        // fall through to manual fallback below
+                    }
+                }
+                // Manual fallback for browsers without a working <dialog>/showModal
+                dialog.classList.add('no-native-dialog');
+                dialog.setAttribute('open', '');
+                var backdrop = document.createElement('div');
+                backdrop.className = 'dialog-backdrop-fallback';
+                backdrop.setAttribute('data-for', dialog.id);
+                backdrop.addEventListener('click', function () {
+                    closeAppDialogById(dialog.id);
+                });
+                document.body.appendChild(backdrop);
+            }
+
+            function closeAppDialogById(id) {
+                var dialog = document.getElementById(id);
+                if (!dialog) return;
+                if (nativeDialogSupport && typeof dialog.close === 'function' && dialog.open) {
+                    try {
+                        dialog.close();
+                    } catch (e) {
+                        // ignore, fall through to manual cleanup
+                    }
+                }
+                dialog.removeAttribute('open');
+                dialog.classList.remove('no-native-dialog');
+                var backdrop = document.querySelector('.dialog-backdrop-fallback[data-for="' + id + '"]');
+                if (backdrop) backdrop.remove();
+            }
+
+            // Close button handler used by every dialog's close icon.
+            window.closeAppDialog = function (el) {
+                var dialog = el.closest('dialog');
+                if (!dialog) return;
+                closeAppDialogById(dialog.id);
+            };
+
+            // Only attach manual open handlers when the browser doesn't already
+            // support commandfor/command natively, so we don't double-fire.
+            if (!nativeInvokerSupport) {
+                document.querySelectorAll('button[commandfor][command="show-modal"]').forEach(function (btn) {
+                    var targetId = btn.getAttribute('commandfor');
+                    btn.addEventListener('click', function () {
+                        openAppDialog(document.getElementById(targetId));
+                    });
+                });
+            }
+
+            // Escape key should close whichever fallback dialog is open (native
+            // <dialog> already handles this itself via showModal()).
+            document.addEventListener('keydown', function (e) {
+                if (e.key !== 'Escape') return;
+                document.querySelectorAll('dialog[open].no-native-dialog').forEach(function (dialog) {
+                    closeAppDialogById(dialog.id);
+                });
+            });
+        })();
+    </script>
 </body>
 
 </html>
